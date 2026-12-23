@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DadOS Terminal</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+min-height:100%;
+background:#000;
+overflow-y:auto;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+body{
+padding:30px;
+color:#39ff14;
+font-family:Consolas,"Courier New",monospace;
+font-size:20px;
+line-height:1.6;
+}
+
+#terminal{
+white-space:pre-wrap;
+word-break:break-word;
+}
+
+.cursor{
+animation:blink 1s steps(1) infinite;
+}
+
+@keyframes blink{
+50%{opacity:0;}
+}
+
+@media(max-width:700px){
+
+body{
+font-size:16px;
+padding:18px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="terminal"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+
+const terminal=document.getElementById("terminal");
+
+let output="";
+
+const cursor='<span class="cursor">█</span>';
+
+function render() {
+
+    terminal.innerHTML = output + cursor;
+
+    requestAnimationFrame(() => {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: "smooth"
+        });
+    });
+
+}
+
+function sleep(ms){
+
+return new Promise(resolve=>setTimeout(resolve,ms));
+
+}
+
+async function type(text,speed=35){
+
+for(let i=0;i<text.length;i++){
+
+output+=text[i];
+
+render();
+
+await sleep(speed);
+
+}
+
+}
+
+async function line(text="",speed=35){
+
+await type(text,speed);
+
+output+="\n";
+
+render();
+
+}
+
+function confettiBurst(){
+
+const end=Date.now()+4000;
+
+(function frame(){
+
+confetti({
+
+particleCount:5,
+spread:80,
+startVelocity:35,
+origin:{
+x:Math.random(),
+y:Math.random()-0.2
+}
+
+});
+
+if(Date.now()<end){
+
+requestAnimationFrame(frame);
+
+}
+
+})();
+
+}
+
+async function progress(){
+
+output+="Loading birthday module...\n";
+
+render();
+
+await sleep(600);
+
+for(let i=0;i<22;i++){
+
+output+="█";
+
+render();
+
+await sleep(65);
+
+}
+
+output+=" 100%\n\n";
+
+render();
+
+}
+
+async function boot(){
+
+await line("$ ssh birthday@dad.local",45);
+
+await sleep(700);
+
+await line("");
+
+await line("Connecting to dad.local...",20);
+
+await sleep(500);
+
+await line("Authenticating...",20);
+
+await sleep(900);
+
+await line("Authentication successful.",20);
+
+await sleep(700);
+
+await line("");
+
+await line("Welcome to DadOS 50.0 LTS",30);
+
+await line("---------------------------------------------",5);
+
+await sleep(300);
+
+await line("Hostname : dad.local",20);
+
+await sleep(180);
+
+await line("Kernel   : 50.0.1223-lts",20);
+
+await sleep(180);
+
+await line("Uptime   : 50 Years",20);
+
+await sleep(180);
+
+await line("CPU      : Intel 8085 @ 3 MHz",20);
+
+await sleep(180);
+
+await line("Memory   : 64 KB",20);
+
+await sleep(180);
+
+await line("Status   : Operational",20);
+
+await sleep(900);
+
+await line("");
+
+await line("$ birthday --celebrate",45);
+
+await sleep(700);
+
+await progress();
+
+await line("Initializing celebration...",20);
+
+await sleep(800);
+
+confettiBurst();
+
+await line("");
+
+await line("🎉 Happy Birthday!",45);
+
+await sleep(500);
+
+render();
+
+}
+
+boot();
+
+</script>
+
+</body>
+</html>
